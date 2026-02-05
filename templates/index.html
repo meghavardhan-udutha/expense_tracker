@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- Header -->
+    <h2 class="text-center mb-4">💰 Expense Tracker</h2>
+
+    <!-- Summary Cards -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card text-bg-success">
+                <div class="card-body text-center">
+                    <h5>Total Income</h5>
+                    <h3>₹ 0</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card text-bg-danger">
+                <div class="card-body text-center">
+                    <h5>Total Expense</h5>
+                    <h3>₹ 0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Expense Button -->
+    <div class="text-end mb-3">
+        <a href="{% url 'add' %}" class="btn btn-primary">➕ Add Expense</a>
+    </div>
+
+    <!-- Expense Table -->
+    <div class="card">
+        <div class="card-header">
+            <strong>Expense History</strong>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Amount</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in expense %}
+                    <tr>
+                        <td>₹ {{e.amount}}</td>
+                        <td>{{e.category}}</td>
+                        <td>{{e.expense_date}}</td>
+                        <td><button class="btn btn-danger">Delete Expense</button></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
